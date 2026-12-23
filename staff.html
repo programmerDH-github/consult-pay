@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no">
+<title>상담료 QR 만들기 (직원용)</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="demo" id="demo" hidden>시안입니다. 가짜 계좌이며, QR은 인터넷에 올린 뒤부터 휴대폰으로 열립니다.</div>
+<main class="staff">
+<section class="left">
+  <h1>상담료 QR 만들기</h1>
+  <label for="amt">상담료</label>
+  <div class="field"><input id="amt" class="num" inputmode="numeric" autocomplete="off" placeholder="0"><span>원</span></div>
+  <div class="adds"><button data-add="10000">+1만</button><button data-add="50000">+5만</button><button data-add="100000">+10만</button></div>
+  <div class="btns"><button id="clear">지우기</button><button id="preview">고객 화면 보기</button><button id="print" class="wide">QR 인쇄</button></div>
+  <p class="note">금액을 비우고 인쇄하면 상담실에 계속 세워 둘 수 있는 QR이 됩니다.</p>
+</section>
+<section class="card qrbox">
+  <p class="amount num" id="amount"></p><div id="qr"></div>
+  <p>휴대폰 카메라로 QR을 찍어 주세요</p><p><strong id="who"></strong></p>
+  <button class="primary" id="show">고객에게 크게 보여주기</button>
+</section>
+</main>
+<script src="config.js"></script><script src="qrcode.js"></script><script src="staff.js"></script>
+</body></html>
