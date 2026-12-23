@@ -10,8 +10,9 @@ function readAmount() {
   const h = location.hash.slice(1);
   amt = /^\d{1,9}$/.test(h) ? Number(h) : 0;
   const t = amt.toLocaleString("ko-KR") + "원";
-  $("amount").textContent = $("doneAmount").textContent = t;
-  $("amountRow").hidden = $("copyAmount").hidden = $("doneAmountRow").hidden = !amt;
+  $("amount").textContent = $("doneAmount").textContent = $("afterAmount").textContent = t;
+  $("amountHint").textContent = amt ? `은행 앱에서 ${t}을 입력해 주세요.` : "안내받으신 금액을 은행 앱에서 입력해 주세요.";
+  $("amountRow").hidden = $("copyAmount").hidden = $("doneAmountRow").hidden = $("afterAmountRow").hidden = !amt;
 }
 function view(id) {
   for (const v of ["choose", "after", "done"]) $(v).hidden = v !== id;
@@ -41,7 +42,7 @@ function appUrl(b, fill = true) {
   return `intent://${rest}#Intent;scheme=${scheme};package=${b.pkg};end`;
 }
 async function openBank(b, fill = true) {
-  const text = fill ? P.bank + " " + digits : digits;
+  const text = fill && !b.digitsOnly ? P.bank + " " + digits : digits;
   if (!await copy(text)) {
     view("choose");
     say("복사하지 못했습니다. 위의 계좌번호를 길게 눌러 복사해 주세요.");

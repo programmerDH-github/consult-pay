@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no">
-<title>상담료 입금 안내</title><link rel="stylesheet" href="style.css?v=2"></head><body>
+<title>상담료 입금 안내</title><link rel="stylesheet" href="style.css?v=3"></head><body>
 <div class="demo" id="demo" hidden>시안입니다. 가짜 계좌이니 송금하지 마세요.</div>
 <header class="top"><strong data-t="office"></strong><a id="call" hidden></a></header>
 <main class="pay">
@@ -13,6 +13,7 @@
   <div class="card">
     <h2>송금할 은행 앱을 눌러 주세요</h2>
     <p class="sub">계좌번호가 자동으로 복사됩니다. 은행 앱에서 붙여넣어 주세요.</p>
+    <p class="hint" id="amountHint"></p>
     <div class="banks" id="banks"></div>
     <div class="banks" id="moreBanks" hidden></div>
   </div>
@@ -26,8 +27,14 @@
   <p class="note legal">각 로고는 해당 은행의 상표이며, <span data-t="office"></span>과 제휴 관계가 아닙니다.</p>
 </section>
 <section id="after" hidden><div class="card center">
-  <h1>송금 후 확인 안내</h1>
-  <p class="sub"><span id="afterBank"></span> 앱을 여는 중입니다.<br>이체가 끝났는지 은행 앱에서 확인해 주세요.</p>
+  <h1>은행 앱에서 송금해 주세요</h1>
+  <p class="sub"><span id="afterBank"></span> 앱을 여는 중입니다.<br>앱이 켜지기만 하면 <strong>이체 메뉴</strong>에서 계좌번호를 붙여넣어 주세요.</p>
+  <div class="info">
+    <div class="row" id="afterAmountRow"><span>보내실 금액</span><strong class="num big" id="afterAmount"></strong></div>
+    <div class="row"><span>받는 은행</span><strong data-t="bank"></strong></div>
+    <div class="row"><span>계좌번호</span><strong class="num acct" data-t="account"></strong></div>
+    <div class="row"><span>예금주</span><strong data-t="holder"></strong></div>
+  </div>
   <div class="btns"><button class="primary" id="finish">송금 마쳤어요</button><button id="other">다른 은행으로</button></div>
   <hr><p>은행 앱에 계좌가 안 떴나요?</p>
   <button class="soft" id="retry">계좌번호만 복사해서 다시 열기</button>
@@ -41,5 +48,5 @@
   <button id="back" class="full">처음 화면으로</button>
 </div></section>
 </main>
-<script src="config.js?v=2"></script><script src="banks.js?v=2"></script><script src="pay.js?v=2"></script>
+<script src="config.js?v=3"></script><script src="banks.js?v=3"></script><script src="pay.js?v=3"></script>
 </body></html>
