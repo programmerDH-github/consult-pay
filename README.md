@@ -11,3 +11,6 @@
 
 - 고객용: https://programmerdh-github.github.io/consult-pay/
 - 직원용: https://programmerdh-github.github.io/consult-pay/staff.html
+
+`icons/`의 은행 로고는 각 은행의 상표입니다(Google Play 앱 아이콘). 지우면 글자 버튼이 대신 나옵니다.
+파일을 고친 뒤에는 `index.html`의 `?v=` 숫자를 올려야 고객 휴대폰에 바로 반영됩니다.

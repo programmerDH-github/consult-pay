@@ -60,6 +60,10 @@ function tile(b) {
   const el = document.createElement("button"), m = document.createElement("span"), n = document.createElement("span");
   el.className = "bank"; m.className = "mark"; m.textContent = b.mark;
   m.style.background = b.bg; m.style.color = b.fg; m.setAttribute("aria-hidden", "true");
+  // 로고 그림이 없거나 안 뜨면 글자 버튼이 그대로 보입니다.
+  const img = new Image(56, 56);
+  img.alt = ""; img.onerror = () => img.remove(); img.src = "icons/" + b.pkg + ".webp";
+  m.append(img);
   n.textContent = b.name; el.append(m, n);
   el.onclick = () => openBank(b);
   return el;
